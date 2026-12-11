@@ -1,0 +1,110 @@
+=== Dataset description (Section 3.3) ===
+raw_rows                               2075259
+raw_first_timestamp                    2006-12-16 17:24:00
+raw_last_timestamp                     2010-11-26 21:02:00
+raw_duplicate_timestamps               0
+raw_minutes_absent_from_file           0
+raw_rows_without_measurement           25979
+raw_share_without_measurement_%        1.252
+hourly_observations                    34589
+hourly_missing                         421
+hourly_missing_%                       1.217
+longest_gap_hours                      119
+longest_gap_start                      2010-08-17 22:00:00
+gaps_longer_than_3h                    7
+mean_kWh                               1.092
+median_kWh                             0.803
+std_kWh                                0.898
+min_kWh                                0.124
+max_kWh                                6.561
+max_hour                               2008-11-23 18:00:00
+share_hours_below_0.3kWh_%             15.8
+share_hours_below_0.05kWh_%            0.0
+lag24_autocorrelation                  0.436
+lag168_autocorrelation                 0.461
+hours_still_missing_after_filling      0
+hours_imputed                          421
+
+Test period: 2009-11-26 00:00:00 to 2010-11-25 23:00:00 (365 days, 8,760 hourly targets)
+Imputed hours in the test period (not scored): 291
+
+=== Overall accuracy (kW; rMAE relative to seasonal naive 168 h) ===
+            n_hours    MAE   RMSE  MAPE_%  share_low_values   rMAE
+naive        8469.0  0.728  0.999  85.693               0.0  1.248
+snaive_24    8469.0  0.572  0.842  69.047               0.0  0.981
+snaive_168   8469.0  0.583  0.844  72.845               0.0  1.000
+
+=== MAE by day type ===
+model        naive  snaive_168  snaive_24
+day_type                                 
+holiday      0.837       0.678      0.706
+weekend      0.783       0.716      0.651
+working day  0.702       0.528      0.536
+
+=== MAE by season ===
+model   naive  snaive_168  snaive_24
+season                              
+autumn  0.737       0.626      0.581
+spring  0.692       0.578      0.571
+summer  0.562       0.465      0.407
+winter  0.923       0.665      0.729
+
+=== MAE by hour of day (first 24 rows) ===
+model  naive  snaive_168  snaive_24
+hour                               
+0      0.325       0.444      0.393
+1      0.423       0.345      0.306
+2      0.456       0.287      0.294
+3      0.489       0.223      0.232
+4      0.525       0.228      0.218
+5      0.546       0.233      0.213
+6      0.544       0.329      0.358
+7      1.089       0.619      0.663
+8      0.909       0.535      0.560
+9      0.829       0.538      0.530
+10     0.767       0.580      0.524
+11     0.818       0.653      0.654
+12     0.810       0.708      0.709
+13     0.740       0.708      0.708
+14     0.690       0.766      0.748
+15     0.687       0.731      0.726
+16     0.656       0.630      0.686
+17     0.689       0.723      0.710
+18     0.833       0.785      0.779
+19     1.047       0.874      0.788
+20     1.174       0.894      0.836
+21     1.106       0.890      0.836
+22     0.779       0.708      0.714
+23     0.551       0.571      0.551
+
+=== MAPE diagnosis ===
+            share_hours_APE_over_100%  share_of_total_APE_from_them  all_of_them_overforecasts  median_APE_%
+model                                                                                                       
+naive                           0.183                         0.575                       True        57.251
+snaive_24                       0.161                         0.588                       True        36.886
+snaive_168                      0.174                         0.604                       True        39.737
+
+=== Paired bootstrap of daily MAE differences (kWh, 10,000 resamples) ===
+                        days  mean_daily_MAE_diff  ci95_low  ci95_high  share_days_first_better
+comparison                                                                                     
+snaive_24 - snaive_168   358              -0.0094   -0.0338     0.0151                   0.5363
+naive - snaive_168       358               0.1465    0.1100     0.1843                   0.3240
+
+=== For comparison only: scoring filled hours as if they were measured ===
+            n_hours    MAE   RMSE  MAPE_%  share_low_values   rMAE
+naive        8760.0  0.723  0.993  85.416               0.0  1.280
+snaive_24    8760.0  0.568  0.837  68.890               0.0  1.007
+snaive_168   8760.0  0.564  0.830  70.478               0.0  1.000
+
+Days with imputed values: 15; remaining clean hours: 8,400
+            n_hours    MAE   RMSE  MAPE_%  share_low_values   rMAE
+naive        8400.0  0.728  1.000  85.620               0.0  1.247
+snaive_24    8400.0  0.572  0.841  69.030               0.0  0.979
+snaive_168   8400.0  0.584  0.845  73.034               0.0  1.000
+
+Days per day type in the test period:
+holiday         11
+weekend        101
+working day    253
+
+Tables saved in ./results/. Copy the numbers into Table 4.4 of the report and write two sentences on what the breakdowns show.

@@ -1,0 +1,15 @@
+# The dataset is public and too large for GitHub (about 130 MB); download it instead (see data/README.md)
+data/*
+!data/README.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Archives and system files
+*.zip
+.DS_Store
+Thumbs.db

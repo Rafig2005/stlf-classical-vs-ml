@@ -1,0 +1,26 @@
+,value
+raw_rows,2075259
+raw_first_timestamp,2006-12-16 17:24:00
+raw_last_timestamp,2010-11-26 21:02:00
+raw_duplicate_timestamps,0
+raw_minutes_absent_from_file,0
+raw_rows_without_measurement,25979
+raw_share_without_measurement_%,1.252
+hourly_observations,34589
+hourly_missing,421
+hourly_missing_%,1.217
+longest_gap_hours,119
+longest_gap_start,2010-08-17 22:00:00
+gaps_longer_than_3h,7
+mean_kWh,1.092
+median_kWh,0.803
+std_kWh,0.898
+min_kWh,0.124
+max_kWh,6.561
+max_hour,2008-11-23 18:00:00
+share_hours_below_0.3kWh_%,15.8
+share_hours_below_0.05kWh_%,0.0
+lag24_autocorrelation,0.436
+lag168_autocorrelation,0.461
+hours_still_missing_after_filling,0
+hours_imputed,421
